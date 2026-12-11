@@ -14,6 +14,7 @@ import windows as win
 
 TABOO_SECONDS = 120
 ROOM = ("kussen", "lampje", "plantje")
+ROOM_AFTER = 15 * 60           # no furniture in his first quarter of an hour
 ROOM_OFFSET = {"kussen": 0, "lampje": -78, "plantje": 84}
 HOBBIES = ("read", "coffee", "easel", "craft_blocks", "craft_paper", "craft_wooden_box", "apple", "game")
 LOOK = ("telescope", "interact_magnify", "pose_surprised", "peek")
@@ -46,7 +47,9 @@ class Planner:
         self.new_window = None
         pet.planner = self
         pet.on_feeling = self.feel
-        self.restore_room()
+        # He starts every day with a clean desktop and furnishes his room later on.
+        self.mind.room = []
+        self.born = None
 
     # -- the user's work is sacred ----------------------------------------------
     def taboo_window(self, h, now):
@@ -128,13 +131,15 @@ class Planner:
 
     def facts(self, now):
         pet = self.pet
+        if self.born is None:
+            self.born = now
         movable = self.movable(now) if self.build else []
         fresh = self.new_window and now - self.new_window[1] < 90 and win.valid(self.new_window[0])
         return {
             "vensters": len(movable),
             "bouwen": self.build,
             "hoog_venster": self.high_window() is not None,
-            "kamer_mist": len(self.mind.room) < len(ROOM),
+            "kamer_mist": len(self.mind.room) < len(ROOM) and now - self.born >= ROOM_AFTER,
             "kamer": bool(self.mind.room),
             "stil": pet.inactive_for >= 300,
             "avond": pet.period == "Avond",
@@ -216,7 +221,8 @@ class Planner:
         step = max(260, min(340, round(area.height * .28)))
         width = max(440, round(area.width * .30))
         offset = round(width * .55)
-        margin = round(area.width * .06)
+        # Room beside the stairs for him to stand while he pushes or pulls a window.
+        margin = max(round(area.width * .06), self.pet.u(170))
         # Always rising to the right (he lands on each window's left part),
         # built on the side away from his home.
         if self.mind.home is None or self.mind.home > .5:

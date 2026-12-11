@@ -236,6 +236,13 @@ class LifeTest(unittest.TestCase):
         self.assertEqual(self.mind.mood, "verdrietig")
         self.assertIsNotNone(self.planner.reaction)
 
+    def test_he_starts_with_a_clean_desktop(self):
+        self.mind.room = ["kussen", "lampje"]
+        planner = plans_module.Planner(self.pet, self.mind, desktop=False)
+        self.assertEqual((planner.room_props, self.mind.room), ({}, []))
+        self.assertFalse(planner.facts(self.now)["kamer_mist"], "no furniture right at the start")
+        self.assertTrue(planner.facts(self.now + plans_module.ROOM_AFTER)["kamer_mist"])
+
     def test_a_nap_is_not_broken_by_typing(self):
         self.pet.nap(self.now, 60)
         self.live(30)
