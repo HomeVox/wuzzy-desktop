@@ -1,0 +1,42 @@
+Wuzzy Desktop - licentie / license
+==================================
+
+1. De code (alle .py-, .ps1- en .cmd-bestanden) / The code
+---------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 HomeVox
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+2. Het figuurtje Wuzzy en zijn tekeningen / The character and artwork
+---------------------------------------------------------------------
+
+Copyright (c) 2026 HomeVox. Alle rechten voorbehouden. All rights reserved.
+
+Dit geldt voor het figuurtje Wuzzy, zijn naam en uiterlijk, en alle bestanden
+in de map assets/ (animaties en afbeeldingen). Je mag ze gebruiken door
+Wuzzy Desktop zoals het is te draaien, maar niet kopiëren, aanpassen of los
+verspreiden zonder toestemming.
+
+This covers the character Wuzzy, his name and look, and every file in the
+assets/ folder (animations and images). You may use them by running Wuzzy
+Desktop as provided, but not copy, modify or distribute them separately
+without permission.
